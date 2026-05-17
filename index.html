@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GK Coding Showcase Hub</title>
+  <meta name="description" content="Interactive demo catalog and showcase request hub by GK Coding." />
+  <style>
+    :root{--bg:#090d16;--bg2:#121a2b;--card:#10192b;--line:#2a3858;--text:#edf2ff;--muted:#adbad3;--gold:#d4a95a;--gold2:#ebc98a}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);font-family:Inter,system-ui;background:radial-gradient(920px 520px at 85% -8%,color-mix(in srgb,var(--gold) 16%,transparent),transparent),linear-gradient(140deg,var(--bg),var(--bg2))}
+    .wrap{max-width:1260px;margin:0 auto;padding:28px 20px 70px}
+    .hero{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(13,20,35,.76)}
+    h1{font-size:clamp(32px,5vw,56px);margin:0 0 8px}
+    p{margin:0;color:var(--muted);line-height:1.6}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--text);font-weight:600}
+    .btn.primary{border:none;color:#0f131a;background:linear-gradient(108deg,var(--gold),var(--gold2));font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+    .card h3{margin:0 0 8px}
+    .chip-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+    .preview{width:100%;height:330px;border:1px solid var(--line);border-radius:12px;background:#0b1222}
+    .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .sbtn{cursor:pointer;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted)}
+    .sbtn.active{color:var(--text);border-color:var(--gold)}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid var(--line);padding:9px;text-align:left;font-size:14px}
+    th{background:#141f35}
+    td.ok{color:#9ce8c7;font-weight:700}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Template Showcase Hub</h1>
+      <p>Real interactive demos with a built-in Showcase Builder: drag sections, edit components, add notes, and submit full project payloads with screenshots.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://gkcoding.dev/contact" target="_blank" rel="noopener">Start Main Project</a>
+        <a class="btn" href="https://gkcoding.dev" target="_blank" rel="noopener">Back to GK Coding</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Live Demo Preview</h3>
+      <div id="switcher" class="switcher"></div>
+      <iframe id="preview" class="preview" src="https://store.gkcoding.dev" loading="lazy" title="Template Preview"></iframe>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Use Case Library</h3>
+      <div class="grid">
+        <article class="card"><h3>Lead Capture</h3><p>Collect structured high-intent project information and route it directly into your delivery pipeline.</p></article>
+        <article class="card"><h3>Booking Flow</h3><p>Appointment and reservation interactions with slot picking and channel-ready request handoff.</p></article>
+        <article class="card"><h3>Catalog UX</h3><p>Product/service/property filtering patterns that reduce friction and speed up decision making.</p></article>
+        <article class="card"><h3>Pricing Experiments</h3><p>Test package framing, price anchors, and conversion CTA placement before full backend build.</p></article>
+        <article class="card"><h3>Launch Funnels</h3><p>MVP-ready page structure for new businesses or offers that need quick validation.</p></article>
+        <article class="card"><h3>Maintenance Workflows</h3><p>Sections and flows designed for fast updates, campaign edits, and ongoing iteration cycles.</p></article>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Demo Comparison Matrix</h3>
+      <table>
+        <thead>
+          <tr><th>Template</th><th>Lead Capture</th><th>Booking</th><th>Catalog/Filter</th><th>Pricing Estimator</th><th>Builder Ready</th></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </section>
+
+    <section class="grid" id="cards"></section>
+  </div>
+
+  <script>
+    const demos = [
+      {slug:'store',name:'Store Demo',url:'https://store.gkcoding.dev',desc:'Catalog filters + cart flow + request handoff.',flags:['ok','-','ok','ok','ok']},
+      {slug:'clinic',name:'Clinic Demo',url:'https://clinic.gkcoding.dev',desc:'Specialty switcher + slot booking + request flow.',flags:['ok','ok','-','-','ok']},
+      {slug:'salon',name:'Salon Demo',url:'https://salon.gkcoding.dev',desc:'Service bundle estimator + slot booking.',flags:['ok','ok','-','ok','ok']},
+      {slug:'restaurant',name:'Restaurant Demo',url:'https://restaurant.gkcoding.dev',desc:'Menu filters + reservation request.',flags:['ok','ok','ok','-','ok']},
+      {slug:'gym',name:'Gym Demo',url:'https://gym.gkcoding.dev',desc:'Class scheduler + membership estimator.',flags:['ok','ok','-','ok','ok']},
+      {slug:'realestate',name:'Real Estate Demo',url:'https://realestate.gkcoding.dev',desc:'Property filters + viewing slots.',flags:['ok','ok','ok','-','ok']},
+      {slug:'law',name:'Law Firm Demo',url:'https://law.gkcoding.dev',desc:'Case triage + consultation booking.',flags:['ok','ok','-','-','ok']},
+      {slug:'carrental',name:'Car Rental Demo',url:'https://carrental.gkcoding.dev',desc:'Fleet selection + day-based estimate.',flags:['ok','ok','ok','ok','ok']},
+      {slug:'rides',name:'Ride-Hailing Demo',url:'https://rides.gkcoding.dev',desc:'Booking estimator + dispatch simulation + market controls.',flags:['ok','ok','ok','ok','ok']},
+      {slug:'dental',name:'Dental Demo',url:'https://dental.gkcoding.dev',desc:'Treatment selector + urgency + slots.',flags:['ok','ok','-','ok','ok']},
+      {slug:'construction',name:'Construction Demo',url:'https://construction.gkcoding.dev',desc:'Scope estimator + timeline capture.',flags:['ok','-','-','ok','ok']},
+    ];
+
+    const switcher=document.getElementById('switcher');
+    const preview=document.getElementById('preview');
+    const cards=document.getElementById('cards');
+    const matrixBody=document.getElementById('matrixBody');
+    let active=0;
+
+    function renderSwitcher(){
+      switcher.innerHTML=demos.map((d,i)=>`<button class="sbtn ${i===active?'active':''}" data-i="${i}">${d.name.replace(' Demo','')}</button>`).join('');
+      switcher.querySelectorAll('[data-i]').forEach((btn)=>btn.addEventListener('click',()=>{active=Number(btn.dataset.i||0);preview.src=demos[active].url;renderSwitcher();}));
+    }
+
+    function renderCards(){
+      cards.innerHTML=demos.map((d)=>`<article class="card"><h3>${d.name}</h3><p>${d.desc}</p><div class="chip-list"><span class="chip">Interactive</span><span class="chip">Builder Enabled</span><span class="chip">Submission API</span></div><div class="actions"><a class="btn" href="${d.url}" target="_blank" rel="noopener">Open In New</a><a class="btn primary" href="${d.url}/?builder=open" target="_blank" rel="noopener">Request This</a></div></article>`).join('');
+    }
+
+    function mark(flag){return flag==='ok'?'<td class="ok">Yes</td>':'<td>No</td>';}
+
+    function renderMatrix(){
+      matrixBody.innerHTML=demos.map((d)=>`<tr><td>${d.name}</td>${mark(d.flags[0])}${mark(d.flags[1])}${mark(d.flags[2])}${mark(d.flags[3])}${mark(d.flags[4])}</tr>`).join('');
+    }
+
+    renderSwitcher();
+    renderCards();
+    renderMatrix();
+  </script>
+</body>
+</html>
